@@ -1,8 +1,15 @@
+const DnsList = [
+    "https://dns.alidns.com/dns-query",
+    "https://doh.pub/dns-query"
+]
+
 async function handleRequest(request) {
     const url = new URL(request.url)
 
+    const now = Date.now()
+
     if (url.pathname === "/dns-query") {
-        const target = "https://dns.alidns.com/dns-query" + url.search
+        const target = DnsList[now & 1] + url.search
 
         const headers = new Headers(request.headers)
 
